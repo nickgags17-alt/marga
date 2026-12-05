@@ -1,0 +1,257 @@
+/* ===== COLORS & SETTINGS =====
+   Change colors here and the whole site updates. */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #172033;
+  --muted: #5b6578;
+  --line: #dfe3ea;
+  --accent: #0f766e;
+  --accent-text: #ffffff;
+  --header-height: 4rem;
+}
+
+/* Dark mode colors (the page sets data-theme="dark" on <html>) */
+[data-theme="dark"] {
+  --bg: #0f1722;
+  --surface: #162130;
+  --text: #e8edf5;
+  --muted: #9aa7bb;
+  --line: #26354a;
+  --accent: #5fd3c4;
+  --accent-text: #0f1722;
+}
+
+/* ===== BASE STYLES ===== */
+* { box-sizing: border-box; margin: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  transition: background 0.3s, color 0.3s;
+}
+
+h1, h2, h3 { font-family: var(--font-heading), "Segoe UI", sans-serif; line-height: 1.15; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 0.5rem; }
+h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+
+a { color: var(--accent); }
+img { max-width: 100%; display: block; }
+ul { padding: 0; list-style: none; }
+
+.container { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+
+/* Visible outline for keyboard users */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  padding: 0.5rem 1rem; background: var(--accent); color: var(--accent-text);
+}
+.skip-link:focus { top: 1rem; }
+
+/* ===== NAVIGATION ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  height: var(--header-height);
+}
+.logo {
+  font-family: var(--font-heading), "Segoe UI", sans-serif;
+  font-weight: 700; font-size: 1.25rem; color: var(--text); text-decoration: none;
+}
+.nav-links { display: flex; align-items: center; gap: 1.75rem; }
+.nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: var(--text); }
+
+.theme-button {
+  font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  padding: 0.35rem 0.9rem; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+}
+.theme-button:hover { border-color: var(--accent); }
+
+/* Hamburger button: hidden on desktop */
+.menu-button { display: none; background: none; border: 0; cursor: pointer; padding: 0.5rem; }
+.menu-button span {
+  display: block; width: 24px; height: 2px; margin: 5px 0;
+  background: var(--text); transition: transform 0.25s, opacity 0.25s;
+}
+/* Turn the three lines into an X when the menu is open */
+.menu-button[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-button[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-button[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ===== BUTTONS ===== */
+.button-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.button {
+  display: inline-block; padding: 0.7rem 1.4rem; border-radius: 8px;
+  font-weight: 600; text-decoration: none; border: 2px solid var(--accent);
+  transition: transform 0.2s, background 0.2s;
+}
+.button:hover { transform: translateY(-2px); }
+.button-primary { background: var(--accent); color: var(--accent-text); }
+.button-outline { background: transparent; color: var(--accent); }
+.button-outline:hover { background: var(--surface); }
+
+/* ===== HERO ===== */
+.hero {
+  display: grid; grid-template-columns: 1.3fr 1fr; align-items: center;
+  gap: 3rem; min-height: calc(100vh - var(--header-height)); padding-block: 3rem;
+  scroll-margin-top: var(--header-height);
+}
+.hero-text > * { animation: rise 0.7s ease both; }
+.hero-text > :nth-child(2) { animation-delay: 0.1s; }
+.hero-text > :nth-child(3) { animation-delay: 0.2s; }
+.hero-text > :nth-child(4) { animation-delay: 0.3s; }
+
+.hero h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); letter-spacing: -0.03em; }
+.hero-role {
+  font-family: var(--font-heading), "Segoe UI", sans-serif;
+  font-size: 1.5rem; color: var(--accent); margin: 0.5rem 0 1.25rem;
+}
+.hero-intro { max-width: 34rem; color: var(--muted); margin-bottom: 2rem; }
+
+/* Photo frame with an offset outline behind it */
+.hero-photo { position: relative; justify-self: center; width: min(100%, 20rem); }
+.hero-photo::before {
+  content: ""; position: absolute; inset: 1rem -1rem -1rem 1rem;
+  border: 2px solid var(--accent); border-radius: 14px;
+}
+.hero-photo img, .photo-placeholder {
+  position: relative; width: 100%; aspect-ratio: 5 / 6;
+  object-fit: cover; border-radius: 14px; background: var(--surface);
+}
+
+/* Shown when an image is missing */
+.photo-placeholder {
+  display: grid; place-items: center; text-align: center; padding: 1rem;
+  color: var(--muted); border: 1px solid var(--line); font-size: 1rem;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ===== SECTIONS ===== */
+.section { padding-block: 4.5rem; border-top: 1px solid var(--line); scroll-margin-top: var(--header-height); }
+.section-intro { color: var(--muted); max-width: 36rem; margin-bottom: 2rem; }
+
+/* Scroll reveal: hidden first, shown when the page adds .visible */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ===== CARDS (services & skills) ===== */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; }
+.card p { color: var(--muted); font-size: 1rem; }
+.card-learning { border-style: dashed; }
+
+.tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tag-list li {
+  font-size: 0.9rem; padding: 0.15rem 0.7rem; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--muted); background: var(--bg);
+}
+
+/* ===== PROJECT CARDS ===== */
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; }
+.project-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  overflow: hidden; display: flex; flex-direction: column;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.project-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+
+.project-image-button {
+  position: relative; display: block; width: 100%; padding: 0; border: 0;
+  cursor: pointer; overflow: hidden; aspect-ratio: 16 / 10; background: var(--bg);
+}
+.project-image-button img, .project-image-button .photo-placeholder {
+  width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; border: 0;
+  object-fit: cover; transition: transform 0.4s;
+}
+.project-card:hover .project-image-button img { transform: scale(1.05); }
+
+/* "Preview" label that appears on hover or keyboard focus */
+.preview-label {
+  position: absolute; left: 0.75rem; bottom: 0.75rem;
+  padding: 0.25rem 0.75rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600;
+  background: var(--accent); color: var(--accent-text);
+  opacity: 0; transform: translateY(8px); transition: opacity 0.25s, transform 0.25s;
+}
+.project-image-button:hover .preview-label,
+.project-image-button:focus-visible .preview-label { opacity: 1; transform: none; }
+
+.project-info { padding: 1.25rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.project-info p {
+  color: var(--muted); font-size: 1rem;
+  /* Long descriptions show 4 lines on the card; the full text is in the popup */
+  display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* ===== ABOUT ===== */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 1.5rem; }
+.about-text { max-width: 34rem; }
+.about-details dt { font-family: var(--font-heading), "Segoe UI", sans-serif; font-weight: 700; }
+.about-details dd { color: var(--muted); margin-bottom: 1.1rem; }
+
+/* ===== CONTACT ===== */
+.contact-list { margin-top: 1.75rem; color: var(--muted); }
+
+/* ===== PROJECT POPUP ===== */
+.project-dialog {
+  width: min(92vw, 40rem); max-height: 90vh; padding: 0; overflow: auto; margin: auto;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface); color: var(--text);
+}
+.project-dialog::backdrop { background: rgba(10, 15, 25, 0.7); }
+.project-dialog[open] { animation: rise 0.3s ease; }
+
+.dialog-image { aspect-ratio: 16 / 10; background: var(--bg); }
+.dialog-image img, .dialog-image .photo-placeholder {
+  width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; border: 0; object-fit: cover;
+}
+.dialog-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.dialog-body p { color: var(--muted); }
+.dialog-close {
+  position: absolute; top: 0.75rem; right: 0.75rem; z-index: 2;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%; cursor: pointer;
+  font-size: 1.5rem; line-height: 1; border: 0;
+  background: var(--surface); color: var(--text);
+}
+
+/* ===== TABLET & MOBILE ===== */
+@media (max-width: 52rem) {
+  .menu-button { display: block; }
+
+  /* Menu becomes a dropdown panel under the header */
+  .nav-links {
+    display: none; position: absolute; top: var(--header-height); left: 0; right: 0;
+    flex-direction: column; align-items: flex-start; gap: 1rem;
+    padding: 1.25rem 1.25rem 1.5rem; background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-links.open { display: flex; }
+
+  .hero { grid-template-columns: 1fr; min-height: auto; gap: 2.5rem; padding-block: 2.5rem 4rem; }
+  .hero-photo { order: -1; width: min(70%, 16rem); justify-self: start; }
+  .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .section { padding-block: 3.5rem; }
+}
+
+/* Respect people who turn off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
