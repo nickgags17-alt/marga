@@ -198,7 +198,7 @@ export default function Home() {
             <h1>Elaine Margaret Garcia</h1>
             <p className="hero-role">Aspiring Web Developer</p>
             <p className="hero-intro">
-              Hi! I am a BSIT student from Davao City learning web development.
+              Hi! I am a BSIT Graduate from Davao City learning web development.
               I enjoy developing, design, and gaming.
             </p>
             <div className="button-row">
